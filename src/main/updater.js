@@ -3,8 +3,8 @@
 const { net } = require('electron');
 const { log, logError } = require('./utils');
 
-const GITHUB_OWNER = 'archisvaze';
-const GITHUB_REPO = 'arcdlp';
+const GITHUB_OWNER = 'Denis-Alexeev';
+const GITHUB_REPO = 'arcdlp-fork-unofficial-macos-intel';
 const API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
 
 async function checkForUpdates(currentVersion) {
