@@ -23,12 +23,13 @@ async function checkForUpdates(currentVersion) {
 
         const hasUpdate = isNewer(latest, current);
         log(`Current: ${current}, Latest: ${latest}, Update: ${hasUpdate}`);
+        const dmg = (data.assets || []).find((a) => a.name.endsWith('.dmg'));
 
         return {
             hasUpdate,
             current,
             latest,
-            url: data.html_url || `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
+            url: dmg?.browser_download_url || data.html_url || `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
             body: data.body || '',
             publishedAt: data.published_at || null,
         };
