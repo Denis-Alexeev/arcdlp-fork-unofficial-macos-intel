@@ -1,5 +1,7 @@
 <div align="center">
 
+# UNOFFICIAL FORK FOR PROVIDING MACOS INTEL BUILD
+
 <img src="build/icon.png" width="128" alt="ArcDLP icon" />
 
 # ArcDLP

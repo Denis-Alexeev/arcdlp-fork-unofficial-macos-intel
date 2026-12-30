@@ -3,8 +3,8 @@
 const { net } = require('electron');
 const { log, logError } = require('./utils');
 
-const GITHUB_OWNER = 'archisvaze';
-const GITHUB_REPO = 'arcdlp';
+const GITHUB_OWNER = 'Denis-Alexeev';
+const GITHUB_REPO = 'arcdlp-fork-unofficial-macos-intel';
 const API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
 
 async function checkForUpdates(currentVersion) {
@@ -23,12 +23,13 @@ async function checkForUpdates(currentVersion) {
 
         const hasUpdate = isNewer(latest, current);
         log(`Current: ${current}, Latest: ${latest}, Update: ${hasUpdate}`);
+        const dmg = (data.assets || []).find((a) => a.name.endsWith('.dmg'));
 
         return {
             hasUpdate,
             current,
             latest,
-            url: data.html_url || `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
+            url: dmg?.browser_download_url || data.html_url || `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
             body: data.body || '',
             publishedAt: data.published_at || null,
         };
